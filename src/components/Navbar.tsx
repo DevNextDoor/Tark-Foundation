@@ -8,10 +8,9 @@ import { Link, NavLink } from 'react-router-dom';
 const links = [
   { name: 'Home', to: '/' },
   { name: 'About', to: '/origin' },
-  { name: 'Principles', to: '/#principles' },
   { name: 'Programs', to: '/programs' },
+  { name: 'Blog', to: '/blog' },
   { name: 'Team', to: '/origin#team' },
-  { name: 'Journey', to: '/#journey' }
 ];
 
 export const Navbar = () => {
@@ -89,10 +88,10 @@ export const Navbar = () => {
             src="/logo.png"
             alt="TARK"
             className="h-8 w-auto transition-all duration-300"
-            style={{ 
-              filter: scrolled || isOpen 
+            style={{
+              filter: scrolled || isOpen
                 ? 'none' // Navy Logo when scrolled/open
-                : isLightTop 
+                : isLightTop
                   ? 'brightness(0) saturate(100%) invert(13%) sepia(35%) saturate(3048%) hue-rotate(204deg) brightness(91%) contrast(98%)' // Navy Logo on Light Hero
                   : 'brightness(0) invert(1)' // White Logo on Dark Hero
             }}
@@ -107,9 +106,9 @@ export const Navbar = () => {
               to={link.to}
               className={({ isActive }) => cn(
                 'text-sm font-medium transition-colors hover:text-tark-gold',
-                scrolled 
-                  ? 'text-tark-navy' 
-                  : isLightTop 
+                scrolled
+                  ? 'text-tark-navy'
+                  : isLightTop
                     ? 'text-tark-navy/80 hover:text-tark-navy' // Dark links on light background
                     : 'text-white/90 hover:text-white', // White links on dark background
                 isActive ? 'font-semibold' : ''
@@ -118,15 +117,30 @@ export const Navbar = () => {
               {link.name}
             </NavLink>
           ))}
-          <a 
-            href="https://docs.google.com/forms/d/1_U9yrtF3Ys-hQTepeKk-ZLETnCDGIiXM3vlZJrQOsb0/edit?ts=6a17a5ca" 
-            target="_blank" 
-            rel="noopener noreferrer"
+          {/* Primary CTA */}
+          <a
+            href="/programs"
             className={cn(
               'inline-block px-6 py-2.5 rounded-full text-sm font-semibold transition-all shadow-sm',
               scrolled ?
                 'bg-tark-navy text-white hover:bg-tark-blue' :
                 'bg-tark-gold text-tark-navy hover:bg-white hover:text-tark-navy'
+            )}
+          >
+            Participate
+          </a>
+          {/* Secondary CTA */}
+          <a
+            href="https://docs.google.com/forms/d/1_U9yrtF3Ys-hQTepeKk-ZLETnCDGIiXM3vlZJrQOsb0/edit?ts=6a17a5ca"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(
+              'inline-block px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 border',
+              scrolled
+                ? 'border-tark-navy text-tark-navy hover:bg-tark-navy hover:text-white'
+                : isLightTop
+                  ? 'border-tark-navy/50 text-tark-navy hover:border-tark-navy hover:bg-tark-navy hover:text-white'
+                  : 'border-tark-gold/60 text-tark-gold hover:border-tark-gold hover:bg-tark-gold hover:text-tark-navy'
             )}
           >
             Become a Member
@@ -161,12 +175,21 @@ export const Navbar = () => {
             </NavLink>
           ))}
           <NavLink
-            to="/contact"
+            to="/programs"
             onClick={() => setIsOpen(false)}
             className="w-full text-center bg-tark-navy text-white py-3 rounded-full text-sm font-semibold hover:bg-tark-blue transition-colors mt-2 block shadow-sm"
           >
-            Become a Member
+            Participate
           </NavLink>
+          <a
+            href="https://docs.google.com/forms/d/1_U9yrtF3Ys-hQTepeKk-ZLETnCDGIiXM3vlZJrQOsb0/edit?ts=6a17a5ca"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setIsOpen(false)}
+            className="w-full text-center border border-tark-navy text-tark-navy py-3 rounded-full text-sm font-semibold hover:bg-tark-navy hover:text-white transition-all mt-2 block"
+          >
+            Become a Member
+          </a>
         </div>
       </motion.div>
     </motion.header>

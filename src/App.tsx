@@ -8,6 +8,9 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import { Home } from './pages/Home';
 import { OriginPage } from './pages/OriginPage';
 import { ProgramsPage } from './pages/ProgramsPage';
+import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
+import { TermsPage } from './pages/TermsPage';
+import { BlogPage } from './pages/BlogPage';
 
 export function App() {
   const [loading, setLoading] = useState(true);
@@ -62,6 +65,9 @@ export function App() {
           <Routes>
             <Route path="/origin" element={<OriginPage />} />
             <Route path="/programs" element={<ProgramsPage />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+            <Route path="/terms" element={<TermsPage />} />
+            <Route path="/blog" element={<BlogPage />} />
             <Route path="/" element={<Home />} />
           </Routes>
         </main>

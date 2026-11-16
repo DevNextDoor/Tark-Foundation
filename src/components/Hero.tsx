@@ -1,10 +1,9 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
 export const Hero = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-tark-bg pt-28 pb-32 lg:pb-40">
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-tark-bg mt-6 pt-28 pb-32 lg:pb-40">
       {/* Background radial gradient to add depth */}
       <div className="absolute inset-0 bg-gradient-radial from-tark-gold/5 via-transparent to-transparent opacity-70 pointer-events-none" />
 
@@ -97,10 +96,10 @@ export const Hero = () => {
               </div>
 
               {/* Spinning Sticker Badge */}
-              <div className="absolute bottom-[40%] left-[40%] -translate-x-1/2 translate-y-1/2 z-20">
-                <div className="relative w-28 h-28 flex items-center justify-center">
-                  {/* Rotated text */}
-                  <motion.svg
+              {/* <div className="absolute bottom-[40%] left-[40%] -translate-x-1/2 translate-y-1/2 z-20">
+                <div className="relative w-28 h-28 flex items-center justify-center"> */}
+              {/* Rotated text */}
+              {/* <motion.svg
                     animate={{ rotate: 360 }}
                     transition={{ ease: "linear", duration: 16, repeat: Infinity }}
                     className="w-full h-full"
@@ -117,10 +116,10 @@ export const Hero = () => {
                         JOIN TARK • ADVOCACY & RATIONALISM •
                       </textPath>
                     </text>
-                  </motion.svg>
+                  </motion.svg> */}
 
-                  {/* Center Circle & Arrow */}
-                  <div className="absolute w-14 h-14 bg-tark-gold text-tark-navy rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform cursor-pointer">
+              {/* Center Circle & Arrow */}
+              {/* <div className="absolute w-14 h-14 bg-tark-gold text-tark-navy rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform cursor-pointer">
                     <svg
                       className="w-5 h-5 transform rotate-45 text-tark-navy"
                       fill="none"
@@ -132,10 +131,10 @@ export const Hero = () => {
                     </svg>
                   </div>
                 </div>
-              </div>
+              </div> */}
 
               {/* Floating Sparkle Stars */}
-              <motion.div
+              {/* <motion.div
                 animate={{ y: [0, -8, 0], scale: [1, 1.1, 1] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
                 className="absolute -right-4 bottom-16 text-tark-gold w-8 h-8"
@@ -143,7 +142,7 @@ export const Hero = () => {
                 <svg viewBox="0 0 24 24" fill="currentColor" className="w-full h-full">
                   <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z" />
                 </svg>
-              </motion.div>
+              </motion.div> */}
 
             </div>
           </motion.div>

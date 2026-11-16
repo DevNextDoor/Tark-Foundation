@@ -35,8 +35,8 @@ export const Footer = () => {
           <div className="lg:col-span-3 flex flex-col items-center lg:items-start text-center lg:text-left">
             <h4 className="text-sm font-semibold uppercase tracking-wider text-tark-gold mb-4">Legal</h4>
             <div className="flex flex-col gap-2.5 text-sm text-gray-400">
-              <a href="#" className="hover:text-tark-gold transition-colors">Privacy Policy</a>
-              <a href="#" className="hover:text-tark-gold transition-colors">Terms & Conditions</a>
+              <a href="/privacy-policy" className="hover:text-tark-gold transition-colors">Privacy Policy</a>
+              <a href="/terms" className="hover:text-tark-gold transition-colors">Terms & Conditions</a>
             </div>
           </div>
         </div>

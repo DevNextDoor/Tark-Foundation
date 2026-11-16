@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 
 const items = [
@@ -30,7 +29,7 @@ export const Ticker = () => {
             </div>
           ))}
         </motion.div>
-        
+
         <motion.div
           className="flex items-center gap-16 pr-16"
           animate={{ x: [0, '-100%'] }}

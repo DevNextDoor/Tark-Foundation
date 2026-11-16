@@ -1,86 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Landmark, MessageSquare, Plus, X, ArrowLeft, Sparkles, HelpCircle, ExternalLink } from 'lucide-react';
+import { ArrowRight, X, ArrowLeft, HelpCircle, ExternalLink } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
-
-// Unified error-proof data structure with custom registration links
-const primaryPrograms = [
-  {
-    id: 'tark-shastra-yuva-sansad',
-    title: 'TARK Shastra Yuva Sansad',
-    badge: 'Featured Program',
-    description: 'A prestigious two-day Youth Parliament bringing together aspiring leaders to engage in thoughtful simulations of democratic institutions.',
-    image: '/TSYS.png', 
-    icon: Landmark,
-    formUrl: 'https://forms.google.com/...YOUR_YOUTH_PARLIAMENT_FORM_ID...', // Replace with your actual Google Form URL
-    buttonText: 'Completed',
-    status: false,
-    details: {
-      overview: 'Tark Shastra Yuva Sansad was a two-day Youth Parliament held on 2nd and 3rd May 2026 at Shyam Lal College (Evening), University of Delhi. Anchored by NJLRII (National Journal for Legal Research and Innovative Ideas), the initiative provided a structured platform for participants to debate, deliberate upon, and present well-informed perspectives on social, political, economic, and environmental challenges.',
-      sectionOneTitle: 'Objectives & Vision',
-      sectionOneItems: [
-        'Cultivate critical thinking, analytical reasoning, and effective public communication among students.',
-        'Familiarise participants with the functioning of democratic institutions and legislative procedures.',
-        'Bridge the gap between academic knowledge and civic participation by providing a realistic parliamentary environment.'
-      ],
-      sectionTwoTitle: 'Participating Committees',
-      sectionTwoTags: ['Lok Sabha', 'Rajya Sabha', 'AIPPM', 'UNGA', 'National Press Committee'],
-      footerText: 'Through constructive debate and collaborative deliberation, the conference fostered values of mutual respect, inclusivity, ethical leadership, and responsible civic participation.'
-    }
-  },
-  {
-    id: 'tark-vyuh',
-    title: 'TARK Vyuh 6.0',
-    badge: 'Upcoming Event',
-    description: 'An elite online debate competition challenging young minds to engage with pressing social, ethical, and technological motions.',
-    image: '/tark_vyuh.png', 
-    icon: MessageSquare,
-    formUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSfh2d1WpKQEnQwXHQTf-fHPQCIO1ZU9pLhfl_e5xCwrjAw19Q/viewform', // Replace with your actual Google Form URL
-    buttonText: 'Registration Open',
-    status: true,
-    details: {
-      overview: 'TARK VYUH is an upcoming online debate competition organised in collaboration with NJLRII, taking place on the 22nd and 23rd of August, 2026. The event provides an immersive digital platform for participants to challenge perspectives, engage in meaningful discourse, and strengthen key public speaking assets.',
-      sectionOneTitle: 'Core Objectives',
-      sectionOneItems: [
-        'Cultivate a widespread culture of critical thinking, rational inquiry, and logical debate among youth.',
-        'Develop absolute confidence to express complex ideas and approach conflicting perspectives with empathy.',
-        'Build an interconnected community committed to reason, collaborative leadership, and positive civic change.'
-      ],
-      sectionTwoTitle: 'Debate Motions & Topics',
-      sectionTwoTags: [
-        'THBT the platform economy creates more precarity than opportunity for workers.',
-        'THBT the use of AI in criminal justice poses a greater threat to justice than it offers benefits.',
-        'THBT governments should be held accountable for failing to protect women from gender-based violence.',
-        'THBT individual identity is shaped more by social conditioning than by personal autonomy.',
-        'THBT reservation policies should continue in competitive examinations.'
-      ],
-      footerText: 'By encouraging highly informed discussion, TARK VYUH aspires to empower youth to transform thoughtful ideas into real-world meaningful impact.'
-    }
-  },
-  {
-    id: 'future-initiatives',
-    title: 'Future Initiatives',
-    badge: 'Coming Soon',
-    description: 'Expanding our educational horizons to introduce specialized learning disciplines across regional and international landscapes.',
-    image: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=600&auto=format&fit=crop',
-    icon: Plus,
-    formUrl: '', // Left empty intentionally as it is an upcoming track
-    buttonText: 'Coming Soon',
-    status: false,
-    details: {
-      overview: 'We are continuously working behind the scenes to expand our academic and practical training architectures. These upcoming tracks aim to explore structural diplomacy, legal methodology, and advanced governance dynamics.',
-      sectionOneTitle: 'What to Expect',
-      sectionOneItems: [
-        'Immersive simulations focusing on multi-lateral international frameworks.',
-        'Hands-on guidance regarding analytical policy draftings and legal frameworks.',
-        'Direct mentoring circles alongside accomplished industry professionals.'
-      ],
-      sectionTwoTitle: 'Planned Frameworks',
-      sectionTwoTags: ['Model United Nations', 'Legal Research Programs', 'Policy Workshops', 'Leadership Bootcamps'],
-      footerText: 'Our long-term commitment remains centered entirely on nurturing informed, rational, and socially conscious leaders ready to contribute to public discourse.'
-    }
-  }
-];
+import { primaryPrograms } from '../data/programs';
 
 export const ProgramsPage = () => {
   const location = useLocation();
@@ -116,11 +38,11 @@ export const ProgramsPage = () => {
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-tark-blue/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
-        
+
         {/* Top Navigation Row */}
         <div className="mb-12">
-          <a 
-            href="/" 
+          <a
+            href="/"
             className="inline-flex items-center gap-2 text-tark-gold hover:text-yellow-500 transition-colors text-sm font-medium group"
           >
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
@@ -240,7 +162,7 @@ export const ProgramsPage = () => {
               </button>
 
               <div className="overflow-y-auto p-6 md:p-10 space-y-8 pb-24">
-                
+
                 {/* Header Context Banner */}
                 <div className="border-b border-white/10 pb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
                   <div>
@@ -251,7 +173,7 @@ export const ProgramsPage = () => {
                       {activeModal?.title}
                     </h2>
                   </div>
-                  
+
                   {/* Action Button: Form Link (Popup Window Level) */}
                   {activeModal?.status ? (
                     <button
@@ -301,7 +223,7 @@ export const ProgramsPage = () => {
                       </h4>
                       <div className="flex flex-wrap gap-2">
                         {activeModal.details.sectionTwoTags.map((tag, idx) => (
-                          <span 
+                          <span
                             key={idx}
                             className="px-3 py-2 bg-white/5 border border-white/10 rounded-xl text-xs text-white/90 font-medium tracking-wide shadow-sm"
                           >

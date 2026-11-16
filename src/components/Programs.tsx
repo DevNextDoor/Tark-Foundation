@@ -1,37 +1,6 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Landmark, MessageSquare, Plus } from 'lucide-react';
-
-const primaryPrograms = [
-  {
-    id: 'tark-shastra-yuva-sansad',
-    title: 'TARK Shastra Yuva Sansad',
-    description: 'A two-day Youth Parliament bringing together aspiring young leaders to debate important national and global issues through structured parliamentary simulations.',
-    image: '/debate.png',
-    icon: Landmark,
-    isActive: true,
-    objectives: ['Critical thinking', 'Public speaking', 'Democratic awareness', 'Legislative understanding', 'Leadership development'],
-    committees: ['Lok Sabha', 'Rajya Sabha', 'AIPPM', 'UNGA', 'National Press'],
-    impact: 'Students gain confidence, analytical ability, teamwork, policy understanding, and civic awareness.'
-  },
-  {
-    id: 'tark-vyuh',
-    title: 'TARK Vyuh',
-    description: 'An online debate competition where students challenge ideas through structured reasoning and intellectual discussion.',
-    image: '/legal1.png',
-    icon: MessageSquare,
-    objectives: ['Rational inquiry', 'Public speaking', 'Confidence', 'Global awareness', 'Responsible citizenship'],
-    topics: ['Platform economy and workers', 'AI in criminal justice', 'Government accountability', 'Gender-based violence', 'Identity and social conditioning', 'Reservation policies']
-  },
-  {
-    id: 'future-initiatives',
-    title: 'Future Initiatives',
-    description: 'Expanding our educational platforms to nurture rational leaders across diverse disciplines.',
-    image: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=600&auto=format&fit=crop',
-    icon: Plus,
-    isFuture: true,
-    upcoming: ['Model United Nations', 'Legal Research Programs', 'Policy Workshops', 'Leadership Bootcamps']
-  }
-];
+import { ArrowRight } from 'lucide-react';
+import { primaryPrograms } from '../data/programs';
 
 export const Programs = () => {
   return (

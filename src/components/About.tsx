@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
@@ -150,10 +149,10 @@ export const About = () => {
             </div>
 
             {/* CTA Button */}
-            <div className="pt-2">
+            <div className="pt-2 flex justify-center lg:justify-start">
               <a
                 href="/origin"
-                className="group inline-flex items-center gap-2 bg-tark-navy text-white px-8 py-3.5 rounded-full font-medium hover:bg-tark-gold hover:text-tark-navy transition-all duration-300 shadow-md text-sm"
+                className="group inline-flex items-center justify-center gap-2 bg-tark-navy text-white px-8 py-3.5 rounded-full font-medium hover:bg-tark-gold hover:text-tark-navy transition-all duration-300 shadow-md text-sm"
               >
                 Read Our Story
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
