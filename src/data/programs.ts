@@ -1,11 +1,19 @@
-import { Landmark, MessageSquare, Plus, LucideIcon } from 'lucide-react';
+import { Landmark, MessageSquare, Scale, LucideIcon } from 'lucide-react';
 
 export interface ProgramDetails {
+  tagline?: string;
   overview: string;
+  centralTheme?: {
+    title: string;
+    description: string;
+  };
   sectionOneTitle?: string;
   sectionOneItems?: string[];
   sectionTwoTitle?: string;
   sectionTwoTags?: string[];
+  timelineTitle?: string;
+  timelineItems?: { date: string; event: string }[];
+  vision?: string;
   footerText?: string;
 }
 
@@ -16,13 +24,13 @@ export interface Program {
   description: string;
   image: string;
   icon: LucideIcon;
-  isActive?: boolean;
+  isActive?: boolean; // true = currently active initiative (highlighted & shown first on /programs)
   isFuture?: boolean;
 
   // Registration & Action
   formUrl?: string;
   buttonText?: string;
-  status?: boolean; // true = active/open for registration, false = completed / closed / coming soon
+  status?: boolean; // true = registration formUrl is open & clickable, false = shows disabled buttonText
 
   // Quick summary fields (used on overview cards)
   objectives?: string[];
@@ -47,7 +55,7 @@ export const primaryPrograms: Program[] = [
     id: 'tark-shastra-yuva-sansad',
     title: 'TARK Shastra Yuva Sansad',
     badge: 'Featured Program',
-    isActive: true,
+    isActive: false,
     description: 'A prestigious two-day Youth Parliament bringing together aspiring leaders to engage in thoughtful simulations of democratic institutions.',
     image: '/TSYS.png',
     icon: Landmark,
@@ -78,7 +86,7 @@ export const primaryPrograms: Program[] = [
     id: 'tark-vyuh',
     title: 'TARK Vyuh 6.0',
     badge: 'Featured Program',
-    isActive: true,
+    isActive: false,
     description: 'An elite online debate competition challenging young minds to engage with pressing social, ethical, and technological motions.',
     image: '/tark_vyuh.png',
     icon: MessageSquare,
@@ -118,29 +126,56 @@ export const primaryPrograms: Program[] = [
     }
   },
   {
-    id: 'future-initiatives',
-    title: 'Future Initiatives',
-    badge: 'Coming Soon',
-    isFuture: true,
-    description: 'Expanding our educational horizons to introduce specialized learning disciplines across regional and international landscapes.',
-    image: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=600&auto=format&fit=crop',
-    icon: Plus,
-    formUrl: '',
-    buttonText: 'Coming Soon',
+    id: 'tark-niti',
+    title: 'TARK NITI',
+    badge: 'Policy Making Competition',
+    isActive: true,
+    description: 'Where Ideas Meet Governance. A policy-making initiative by TARK Foundation encouraging young minds to engage with pressing public issues and develop practical, research-driven policy solutions.',
+    image: '/tark_niti.png',
+    icon: Scale,
+    formUrl: '', // Paste your registration Google Form URL here and set status: true when open
+    buttonText: 'Edition 2027 · Coming Soon',
     status: false,
-    upcoming: ['Model United Nations', 'Legal Research Programs', 'Policy Workshops', 'Leadership Bootcamps'],
-    impact: 'Our long-term commitment remains centered entirely on nurturing informed, rational, and socially conscious leaders ready to contribute to public discourse.',
+    objectives: [
+      'Preliminary Round: Submission of a research-backed policy brief, evaluated through blind assessment.',
+      'Final Round: Presentation and oral defense of shortlisted policy proposals before an expert panel, followed by cross-examination.'
+    ],
+    topics: [
+      'Research & Problem Analysis',
+      'Feasibility & Implementation',
+      'Innovation & Social Impact',
+      'Stakeholder Management',
+      'Clarity of Presentation'
+    ],
+    impact: 'TARK NITI seeks to cultivate informed, solution-oriented individuals capable of translating critical thought into meaningful policy action.',
     details: {
-      overview: 'We are continuously working behind the scenes to expand our academic and practical training architectures. These upcoming tracks aim to explore structural diplomacy, legal methodology, and advanced governance dynamics.',
-      sectionOneTitle: 'What to Expect',
+      tagline: 'Where Ideas Meet Governance.',
+      overview: 'TARK NITI is a policy-making initiative by TARK Foundation that encourages young minds to engage with pressing public issues and develop practical, research-driven policy solutions. It bridges the gap between academic understanding and real-world governance through critical analysis, collaborative thinking and policy formulation.',
+      centralTheme: {
+        title: 'Borders, Belonging and Protection: Balancing National Security, Humanitarian Responsibility and the Rights of Migrants and Refugees',
+        description: 'The competition explores the complex intersection of national security, migration governance and humanitarian responsibility. Participants are challenged to develop balanced policy frameworks that address border security while safeguarding the rights and dignity of migrants and refugees.'
+      },
+      sectionOneTitle: 'Competition Structure',
       sectionOneItems: [
-        'Immersive simulations focusing on multi-lateral international frameworks.',
-        'Hands-on guidance regarding analytical policy draftings and legal frameworks.',
-        'Direct mentoring circles alongside accomplished industry professionals.'
+        'Preliminary Round: Submission of a research-backed policy brief, evaluated through blind assessment.',
+        'Final Round: Presentation and oral defense of shortlisted policy proposals before an expert panel, followed by cross-examination.'
       ],
-      sectionTwoTitle: 'Planned Frameworks',
-      sectionTwoTags: ['Model United Nations', 'Legal Research Programs', 'Policy Workshops', 'Leadership Bootcamps'],
-      footerText: 'Our long-term commitment remains centered entirely on nurturing informed, rational, and socially conscious leaders ready to contribute to public discourse.'
+      sectionTwoTitle: 'Evaluation Criteria',
+      sectionTwoTags: [
+        'Research & Problem Analysis',
+        'Feasibility & Implementation',
+        'Innovation & Social Impact',
+        'Stakeholder Management',
+        'Clarity of Presentation'
+      ],
+      timelineTitle: 'Edition Timeline | 2027',
+      timelineItems: [
+        { date: '10 January', event: 'Policy Brief Submission Deadline' },
+        { date: '17 January', event: 'Final Round Shortlisting' },
+        { date: '24 January', event: 'Final Round' }
+      ],
+      vision: 'TARK NITI seeks to cultivate informed, solution-oriented individuals capable of translating critical thought into meaningful policy action. It provides a platform where ideas are challenged, perspectives are explored and solutions are developed with governance and public interest in mind.',
+      footerText: 'TARK NITI — From Policy Challenges to Practical Solutions.'
     }
   }
 ];

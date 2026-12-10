@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, ArrowRight, Megaphone, Calendar } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { eventBannerData } from '../data/eventBanner';
+import { primaryPrograms } from '../data/programs';
 
 export const EventBanner = () => {
   const [isVisible, setIsVisible] = useState(true);
@@ -33,8 +34,10 @@ export const EventBanner = () => {
       return;
     }
 
-    // Default: navigate to /programs and open the specific program modal
-    const programId = eventBannerData.targetProgramId || 'tark-vyuh';
+    // Default: navigate to /programs and open the configured or active program modal
+    const activeProgram = primaryPrograms.find((p) => p.isActive);
+    const programId = eventBannerData.targetProgramId || activeProgram?.id || primaryPrograms[0]?.id;
+    if (!programId) return;
     navigate('/programs', { state: { openProgramId: programId } });
     setTimeout(() => {
       const program = document.getElementById(programId);

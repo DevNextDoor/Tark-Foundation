@@ -15,16 +15,16 @@ export interface EventBannerConfig {
  * ══════════════════════════════════════════════════════════
  */
 export const eventBannerData: EventBannerConfig = {
-  enabled: false,
+  enabled: true,
 
   // Event details
   badge: 'Upcoming Event',
-  title: 'TARK Vyuh 6.0',
-  description: 'Join our premier online debate competition to challenge ideas through structured reasoning.',
+  title: 'TARK NITI',
+  description: 'Where Ideas Meet Governance. Policy Making Competition — Edition 2027.',
   buttonText: 'View Details',
 
   // Link behavior:
-  targetProgramId: 'tark-vyuh',
+  targetProgramId: 'tark-niti',
 
   // Or uncomment linkUrl to point directly to an external form/page:
   // linkUrl: 'https://docs.google.com/forms/...',

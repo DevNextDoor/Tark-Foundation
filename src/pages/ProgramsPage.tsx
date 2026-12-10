@@ -2,21 +2,32 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, X, ArrowLeft, HelpCircle, ExternalLink } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
+import { useLenis } from '@studio-freight/react-lenis';
 import { primaryPrograms } from '../data/programs';
 
 export const ProgramsPage = () => {
   const location = useLocation();
+  const lenis = useLenis();
   const [activeModal, setActiveModal] = useState<(typeof primaryPrograms)[number] | null>(null);
   const [highlightedProgramId, setHighlightedProgramId] = useState<string | null>(null);
+
+  const orderedPrograms = [...primaryPrograms].sort(
+    (a, b) => Number(Boolean(b.isActive)) - Number(Boolean(a.isActive))
+  );
 
   useEffect(() => {
     if (activeModal) {
       document.body.style.overflow = 'hidden';
+      lenis?.stop();
     } else {
       document.body.style.overflow = 'unset';
+      lenis?.start();
     }
-    return () => { document.body.style.overflow = 'unset'; };
-  }, [activeModal]);
+    return () => {
+      document.body.style.overflow = 'unset';
+      lenis?.start();
+    };
+  }, [activeModal, lenis]);
 
   useEffect(() => {
     const programId = location.state?.openProgramId;
@@ -60,7 +71,7 @@ export const ProgramsPage = () => {
 
         {/* 3-Column Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
-          {primaryPrograms.map((program, idx) => {
+          {orderedPrograms.map((program, idx) => {
             const IconComponent = program.icon || HelpCircle;
             return (
               <motion.div
@@ -73,7 +84,13 @@ export const ProgramsPage = () => {
                   setHighlightedProgramId(program.id);
                   setActiveModal(program);
                 }}
-                className={`group cursor-pointer bg-[#0f1e36] hover:bg-[#132542] rounded-3xl p-6 border transition-all duration-300 flex flex-col justify-between shadow-xl relative overflow-hidden ${highlightedProgramId === program.id ? 'border-tark-gold/50 ring-2 ring-tark-gold/20' : 'border-white/5 hover:border-tark-gold/30'}`}
+                className={`group cursor-pointer bg-[#0f1e36] hover:bg-[#132542] rounded-3xl p-6 border transition-all duration-300 flex flex-col justify-between shadow-xl relative overflow-hidden ${
+                  highlightedProgramId === program.id
+                    ? 'border-tark-gold/60 ring-2 ring-tark-gold/25'
+                    : program.isActive
+                      ? 'border-tark-gold/40 hover:border-tark-gold/60'
+                      : 'border-white/5 hover:border-tark-gold/30'
+                }`}
               >
                 <div>
                   {/* Media Mask */}
@@ -82,13 +99,25 @@ export const ProgramsPage = () => {
                     <img
                       src={program.image}
                       alt={program.title}
-                      className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-102 transition-all duration-500"
+                      className={`w-full h-full object-cover transition-all duration-500 ${
+                        program.isActive
+                          ? 'grayscale-0 group-hover:scale-102'
+                          : 'grayscale group-hover:grayscale-0 group-hover:scale-102'
+                      }`}
                     />
                   </div>
 
-                  <span className="inline-block bg-tark-gold/5 border border-tark-gold/30 text-tark-gold text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-md mb-4">
-                    {program.badge}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-2 mb-4">
+                    <span className="inline-block bg-tark-gold/5 border border-tark-gold/30 text-tark-gold text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-md">
+                      {program.badge}
+                    </span>
+                    {program.isActive && (
+                      <span className="inline-flex items-center gap-1.5 bg-tark-gold/15 border border-tark-gold/40 text-tark-gold text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-md">
+                        <span className="w-1.5 h-1.5 rounded-full bg-tark-gold animate-pulse" />
+                        Active
+                      </span>
+                    )}
+                  </div>
 
                   <h3 className="text-2xl font-serif font-medium text-white group-hover:text-tark-gold transition-colors mb-3">
                     {program.title}
@@ -101,7 +130,7 @@ export const ProgramsPage = () => {
 
                 <div>
                   {/* Action Button: Form Link (Card Level) */}
-                  {program.status ? (
+                  {program.status && program.formUrl ? (
                     <button
                       onClick={(e) => {
                         e.stopPropagation(); // Prevents layout from opening popup modal simultaneously
@@ -161,21 +190,37 @@ export const ProgramsPage = () => {
                 <X className="w-4 h-4" />
               </button>
 
-              <div className="overflow-y-auto p-6 md:p-10 space-y-8 pb-24">
+              <div
+                data-lenis-prevent
+                className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-6 md:p-10 space-y-8 pb-24"
+              >
 
                 {/* Header Context Banner */}
                 <div className="border-b border-white/10 pb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
                   <div>
-                    <span className="text-tark-gold text-[10px] font-bold uppercase tracking-widest block mb-2">
-                      {activeModal?.badge}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-2 mb-2">
+                      <span className="text-tark-gold text-[10px] font-bold uppercase tracking-widest">
+                        {activeModal?.badge}
+                      </span>
+                      {activeModal?.isActive && (
+                        <span className="inline-flex items-center gap-1.5 bg-tark-gold/15 border border-tark-gold/40 text-tark-gold text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-md">
+                          <span className="w-1.5 h-1.5 rounded-full bg-tark-gold animate-pulse" />
+                          Active
+                        </span>
+                      )}
+                    </div>
                     <h2 className="text-3xl md:text-4xl font-serif text-white">
                       {activeModal?.title}
                     </h2>
+                    {activeModal?.details?.tagline && (
+                      <p className="text-tark-gold/90 text-sm md:text-base font-serif italic mt-1.5">
+                        {activeModal.details.tagline}
+                      </p>
+                    )}
                   </div>
 
                   {/* Action Button: Form Link (Popup Window Level) */}
-                  {activeModal?.status ? (
+                  {activeModal?.status && activeModal?.formUrl ? (
                     <button
                       onClick={() => window.open(activeModal.formUrl, '_blank', 'noopener,noreferrer')}
                       className="inline-flex items-center justify-center gap-2 bg-tark-gold hover:bg-yellow-500 text-tark-navy font-bold px-6 py-3.5 rounded-xl text-sm transition-all shadow-lg transform active:scale-95 whitespace-nowrap self-start md:self-center"
@@ -197,6 +242,21 @@ export const ProgramsPage = () => {
                     {activeModal?.details?.overview}
                   </p>
                 </div>
+
+                {/* Central Theme (Optional) */}
+                {activeModal?.details?.centralTheme && (
+                  <div className="bg-tark-gold/5 border border-tark-gold/25 rounded-2xl p-5 md:p-6 space-y-2.5">
+                    <h4 className="text-tark-gold text-xs font-bold uppercase tracking-widest">
+                      Central Theme
+                    </h4>
+                    <p className="text-white font-serif text-base md:text-lg leading-snug">
+                      {activeModal.details.centralTheme.title}
+                    </p>
+                    <p className="text-white/75 text-sm font-light leading-relaxed">
+                      {activeModal.details.centralTheme.description}
+                    </p>
+                  </div>
+                )}
 
                 {/* Adaptive Grid Content */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-2">
@@ -234,6 +294,42 @@ export const ProgramsPage = () => {
                     </div>
                   )}
                 </div>
+
+                {/* Edition Timeline (Optional) */}
+                {activeModal?.details?.timelineItems && (
+                  <div className="space-y-4 pt-2">
+                    <h4 className="text-tark-gold text-xs font-bold uppercase tracking-widest">
+                      {activeModal.details.timelineTitle || 'Timeline'}
+                    </h4>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                      {activeModal.details.timelineItems.map((item, idx) => (
+                        <div
+                          key={idx}
+                          className="bg-white/[0.03] border border-white/10 rounded-2xl p-4 space-y-1"
+                        >
+                          <span className="text-tark-gold text-xs font-bold uppercase tracking-wider block">
+                            {item.date}
+                          </span>
+                          <p className="text-white/90 text-sm font-medium">
+                            {item.event}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Vision (Optional) */}
+                {activeModal?.details?.vision && (
+                  <div className="space-y-3 pt-2">
+                    <h4 className="text-tark-gold text-xs font-bold uppercase tracking-widest">
+                      The Vision
+                    </h4>
+                    <p className="text-white/80 text-sm md:text-base font-light leading-relaxed">
+                      {activeModal.details.vision}
+                    </p>
+                  </div>
+                )}
 
                 {/* Bottom Impact Frame */}
                 {activeModal?.details?.footerText && (
