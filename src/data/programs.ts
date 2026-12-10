@@ -133,9 +133,9 @@ export const primaryPrograms: Program[] = [
     description: 'Where Ideas Meet Governance. A policy-making initiative by TARK Foundation encouraging young minds to engage with pressing public issues and develop practical, research-driven policy solutions.',
     image: '/tark_niti.png',
     icon: Scale,
-    formUrl: '', // Paste your registration Google Form URL here and set status: true when open
-    buttonText: 'Edition 2027 · Coming Soon',
-    status: false,
+    formUrl: 'https://forms.gle/T3opQ3CTpgsSJ4xZA',
+    buttonText: 'Register Now',
+    status: true,
     objectives: [
       'Preliminary Round: Submission of a research-backed policy brief, evaluated through blind assessment.',
       'Final Round: Presentation and oral defense of shortlisted policy proposals before an expert panel, followed by cross-examination.'
